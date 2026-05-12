@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <div th:replace="~{fragments/header :: header}"></div>
+    <title th:text="#{user.details.title}">User Details</title>
+</head>
+<body>
+<div th:replace="~{fragments/notifications :: notifications}"></div>
+
+<div class="container">
+    <div class="card">
+        <h1 th:text="#{user.details.heading}">User Details</h1>
+
+        <table class="details-table">
+            <tr>
+                <td><strong th:text="#{user.details.username}">Username:</strong></td>
+                <td th:text="${user.username}"></td>
+            </tr>
+            <tr>
+                <td><strong th:text="#{user.details.email}">Email:</strong></td>
+                <td th:text="${user.email}"></td>
+            </tr>
+            <tr>
+                <td><strong th:text="#{user.details.firstname}">First Name:</strong></td>
+                <td th:text="${user.firstname}"></td>
+            </tr>
+            <tr>
+                <td><strong th:text="#{user.details.lastname}">Last Name:</strong></td>
+                <td th:text="${user.lastname}"></td>
+            </tr>
+            <tr>
+                <td><strong th:text="#{user.details.birthDate}">Date of Birth:</strong></td>
+                <td th:text="${user.birthDate}"></td>
+            </tr>
+            <tr>
+                <td><strong th:text="#{user.details.gender}">Gender:</strong></td>
+                <td th:text="${user.gender == null ? '-' : (user.gender == 'M' ? 'Male' : 'Female')}"></td>
+            </tr>
+            <tr>
+                <td><strong th:text="#{user.details.taxId}">Tax ID:</strong></td>
+                <td th:text="${user.taxId}"></td>
+            </tr>
+            <tr>
+                <td><strong th:text="#{user.details.roles}">Roles:</strong></td>
+                <td>
+                    <span th:each="role : ${user.rolelist}" th:text="${role.name} + ' '"></span>
+                </td>
+            </tr>
+        </table>
+
+        <a th:href="@{/edit-profile}" class="btn btn-accent">Edit Profile</a>
+        <a th:href="@{/home}" class="btn btn-success" th:text="#{user.details.btn.home}">Back to Home </a>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

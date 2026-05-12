@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<footer th:fragment="footer" class="app-footer">
+    <p th:text="#{app.copyright}">&copy; 2025 Passkey. Tutti i diritti riservati.</p>
+    <script type="text/javascript">
+        var csrfToken = document.querySelector('meta[name="_csrf"]')?.getAttribute('content');
+        var csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.getAttribute('content');
+        if (csrfToken && csrfHeader) {
+            window._csrf = { token: csrfToken, header: csrfHeader };
+        }
+    </script>
+</footer>
+</body>
+</html>

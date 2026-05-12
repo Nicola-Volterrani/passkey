@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <div th:replace="~{fragments/header :: header}"></div>
+    <title th:text="#{signup.title}">Sign Up</title>
+</head>
+<body>
+<div th:replace="~{fragments/notifications :: notifications}"></div>
+
+<div class="container-wide">
+    <div class="card-wide">
+        <h1 th:text="#{signup.heading}">Sign Up</h1>
+
+        <div class="registration-layout">
+
+            <fieldset class="fieldset">
+                <legend th:text="#{signup.fieldset.traditional}">Register with Password</legend>
+
+                <form th:action="@{/signup}" method="post" th:object="${user}">
+                    <div class="form-group">
+                        <label for="username" th:text="#{signup.username}">Username *</label>
+                        <input type="text" id="username" class="form-control" th:field="*{username}"
+                               required minlength="2" maxlength="20"
+                               th:classappend="${usernameError != null} ? ' error' : ''">
+                        <div th:if="${usernameError}" class="text-danger" th:text="${usernameError}"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" th:text="#{signup.email}">Email *</label>
+                        <input type="email" id="email" class="form-control" th:field="*{email}"
+                               required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                               th:classappend="${emailError != null} ? ' error' : ''">
+                        <div th:if="${emailError}" class="text-danger" th:text="${emailError}"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" th:text="#{signup.password}">Password *</label>
+                        <div class="password-input-wrap">
+                            <input type="password" id="password" class="form-control" th:field="*{password}"
+                                   required minlength="8" maxlength="64"
+                                   pattern="^(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{8,64}$"
+                                   th:classappend="${passwordError != null} ? ' error' : ''">
+                            <button type="button" id="togglePassword" class="password-toggle-btn" aria-label="Mostra password" aria-pressed="false">
+                                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <small class="form-hint" th:text="#{signup.password.hint}">8-64 characters, at least one number and one special character.</small>
+                        <div th:if="${passwordError}" class="text-danger" th:text="${passwordError}"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group form-group-half">
+                            <label for="firstname" th:text="#{signup.firstname}">First Name *</label>
+                            <input type="text" id="firstname" class="form-control" th:field="*{firstname}"
+                                   required minlength="2" maxlength="30"
+                                   th:classappend="${firstnameError != null} ? ' error' : ''">
+                            <div th:if="${firstnameError}" class="text-danger" th:text="${firstnameError}"></div>
+                        </div>
+
+                        <div class="form-group form-group-half">
+                            <label for="lastname" th:text="#{signup.lastname}">Last Name *</label>
+                            <input type="text" id="lastname" class="form-control" th:field="*{lastname}"
+                                   required minlength="2" maxlength="30"
+                                   th:classappend="${lastnameError != null} ? ' error' : ''">
+                            <div th:if="${lastnameError}" class="text-danger" th:text="${lastnameError}"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group form-group-half">
+                            <label for="birthDate" th:text="#{signup.birthDate}">Date of Birth *</label>
+                            <input type="date" id="birthDate" class="form-control" th:field="*{birthDate}"
+                                   required
+                                   th:classappend="${birthDateError != null} ? ' error' : ''">
+                            <div th:if="${birthDateError}" class="text-danger" th:text="${birthDateError}"></div>
+                        </div>
+
+                        <div class="form-group form-group-half">
+                            <label for="gender" th:text="#{signup.gender}">Gender *</label>
+                            <select id="gender" class="form-control" th:field="*{gender}"
+                                    required
+                                    th:classappend="${genderError != null} ? ' error' : ''">
+                                <option value="">-- Select --</option>
+                                <option value="M" th:text="#{signup.gender.male}">Male</option>
+                                <option value="F" th:text="#{signup.gender.female}">Female</option>
+                            </select>
+                            <div th:if="${genderError}" class="text-danger" th:text="${genderError}"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taxId" th:text="#{signup.taxId}">Tax ID *</label>
+                        <input type="text" id="taxId" class="form-control" th:field="*{taxId}"
+                               required minlength="16" maxlength="16"
+                               style="text-transform: uppercase;"
+                               th:classappend="${taxIdError != null} ? ' error' : ''">
+                        <div th:if="${taxIdError}" class="text-danger" th:text="${taxIdError}"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success" th:text="#{signup.btn.submit}">Sign Up</button>
+                </form>
+            </fieldset>
+
+            <fieldset class="fieldset">
+                <legend th:text="#{signup.fieldset.passkey}">Register with Passkey</legend>
+
+                <div class="passkey-section">
+                    <p class="passkey-description" th:text="#{signup.passkey.description}">
+                        Register using your fingerprint, face recognition or a security key. Only a username is required.
+                    </p>
+
+                    <div class="form-group">
+                        <label for="passkey-username" th:text="#{signup.username}">Username *</label>
+                        <input type="text" id="passkey-username" class="form-control"
+                               required minlength="2" maxlength="20"
+                               placeholder="Choose a username">
+                    </div>
+
+                    <button id="passkeyBtn" class="btn btn-accent" th:text="#{signup.passkey.btn}">Register with Passkey</button>
+                </div>
+            </fieldset>
+
+        </div>
+
+        <div class="login-section">
+            <p th:text="#{signup.already.registered}">Already registered?</p>
+            <a th:href="@{/login}" class="btn btn-primary" th:text="#{signup.btn.login}">Go to login</a>
+        </div>
+    </div>
+</div>
+
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

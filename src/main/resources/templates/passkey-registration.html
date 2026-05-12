@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <div th:replace="~{fragments/header :: header}"></div>
+    <title th:text="#{passkey.reg.title}">Passkey Registration</title>
+</head>
+<body>
+<div th:replace="~{fragments/notifications :: notifications}"></div>
+
+<div class="container">
+    <div class="card" data-passkey-flow="authenticated">
+        <h1 th:text="#{passkey.reg.heading(${user.username})}">Passkey Registration</h1>
+
+        <div class="user-info">
+            <p><span th:text="#{passkey.reg.name}">Name:</span> <strong th:text="${user.firstname} + ' ' + ${user.lastname}">Full Name</strong></p>
+            <p><span th:text="#{passkey.reg.email}">Email:</span> <strong th:text="${user.email}">email</strong></p>
+        </div>
+
+        <button id="passkeyBtn" class="btn btn-accent" th:text="#{passkey.reg.btn.register}">Register a passkey</button>
+
+        <div class="mt-3 text-center">
+            <a th:href="@{/home}" class="btn btn-primary" th:text="#{passkey.reg.btn.home}">Back to Home</a>
+        </div>
+    </div>
+</div>
+
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

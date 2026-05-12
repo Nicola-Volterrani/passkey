@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<div th:fragment="notifications" class="notifications-container">
+    <!-- Success Alert -->
+    <div th:if="${success}" class="alert alert-success alert-sticky" role="alert">
+        <div class="alert-content">
+            <span class="alert-icon">✓</span>
+            <span class="alert-text" th:text="${success}"></span>
+        </div>
+        <button type="button" class="alert-close" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- Error Alert -->
+    <div th:if="${error}" class="alert alert-danger alert-sticky" role="alert">
+        <div class="alert-content">
+            <span class="alert-icon">✕</span>
+            <span class="alert-text" th:text="${error}"></span>
+        </div>
+        <button type="button" class="alert-close" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- Login Error Alert (from param.error) -->
+    <div th:if="${param.error}" class="alert alert-danger alert-sticky" role="alert">
+        <div class="alert-content">
+            <span class="alert-icon">✕</span>
+            <span class="alert-text" th:text="#{login.error.credentials}">Invalid credentials.</span>
+        </div>
+        <button type="button" class="alert-close" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- Warning Alert -->
+    <div th:if="${warning}" class="alert alert-warning alert-sticky" role="alert">
+        <div class="alert-content">
+            <span class="alert-icon">⚠</span>
+            <span class="alert-text" th:text="${warning}"></span>
+        </div>
+        <button type="button" class="alert-close" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- Info Alert -->
+    <div th:if="${info}" class="alert alert-info alert-sticky" role="alert">
+        <div class="alert-content">
+            <span class="alert-icon">ℹ</span>
+            <span class="alert-text" th:text="${info}"></span>
+        </div>
+        <button type="button" class="alert-close" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- Message Alert (generico) -->
+    <div th:if="${message}" class="alert alert-warning alert-sticky" role="alert">
+        <div class="alert-content">
+            <span class="alert-icon">ℹ</span>
+            <span class="alert-text" th:text="${message}"></span>
+        </div>
+        <button type="button" class="alert-close" aria-label="Close">&times;</button>
+    </div>
+</div>
+</html>
+

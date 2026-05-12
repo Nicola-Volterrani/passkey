@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <div th:replace="~{fragments/header :: header}"></div>
+  <title th:text="#{error.title}">Error</title>
+</head>
+<body>
+<div th:replace="~{fragments/notifications :: notifications}"></div>
+
+<div class="container">
+    <div class="card text-center">
+        <h1 style="color: #dc2626;" th:text="#{error.heading}">Oops!</h1>
+        <p th:text="#{error.message}">Something went wrong.</p>
+        <p th:text="#{error.retry}">Please try again later.</p>
+        <a th:href="@{/login}" class="btn btn-primary" th:text="#{error.btn.login}">Back to Login</a>
+    </div>
+</div>
+
+</body>
+</html>

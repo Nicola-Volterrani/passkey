@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <div th:replace="~{fragments/header :: header}"></div>
+    <title>Edit Profile</title>
+</head>
+<body>
+<div th:replace="~{fragments/notifications :: notifications}"></div>
+
+<div class="container">
+    <div class="card">
+         <h1>Edit Profile</h1>
+
+         <form th:action="@{/edit-profile}" method="post" th:object="${user}">
+
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" class="form-control" th:field="*{email}"
+                       required
+                       th:classappend="${emailError != null} ? ' error' : ''">
+                <div th:if="${emailError}" class="text-danger" th:text="${emailError}"></div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group form-group-half">
+                    <label for="firstname">First Name</label>
+                    <input type="text" id="firstname" class="form-control" th:field="*{firstname}"
+                           maxlength="30"
+                           th:classappend="${firstnameError != null} ? ' error' : ''">
+                    <div th:if="${firstnameError}" class="text-danger" th:text="${firstnameError}"></div>
+                </div>
+
+                <div class="form-group form-group-half">
+                    <label for="lastname">Last Name</label>
+                    <input type="text" id="lastname" class="form-control" th:field="*{lastname}"
+                           maxlength="30"
+                           th:classappend="${lastnameError != null} ? ' error' : ''">
+                    <div th:if="${lastnameError}" class="text-danger" th:text="${lastnameError}"></div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group form-group-half">
+                    <label for="birthDate">Date of Birth</label>
+                    <input type="date" id="birthDate" name="birthDate" class="form-control"
+                           th:value="${user.birthDate != null ? #temporals.format(user.birthDate, 'yyyy-MM-dd') : ''}"
+                           th:classappend="${birthDateError != null} ? ' error' : ''">
+                    <div th:if="${birthDateError}" class="text-danger" th:text="${birthDateError}"></div>
+                </div>
+
+                <div class="form-group form-group-half">
+                    <label for="gender">Gender</label>
+                    <select id="gender" class="form-control" th:field="*{gender}"
+                            th:classappend="${genderError != null} ? ' error' : ''">
+                        <option value="">-- Select --</option>
+                        <option value="M">Male</option>
+                        <option value="F">Female</option>
+                    </select>
+                    <div th:if="${genderError}" class="text-danger" th:text="${genderError}"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="taxId">Tax ID</label>
+                <input type="text" id="taxId" class="form-control" th:field="*{taxId}"
+                       maxlength="16" style="text-transform: uppercase;"
+                       th:classappend="${taxIdError != null} ? ' error' : ''">
+                <div th:if="${taxIdError}" class="text-danger" th:text="${taxIdError}"></div>
+            </div>
+
+            <button type="submit" class="btn btn-success">Save Changes</button>
+            <a th:href="@{/user-details}" class="btn btn-primary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
