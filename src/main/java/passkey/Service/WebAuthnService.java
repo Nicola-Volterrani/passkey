@@ -173,6 +173,7 @@ public class WebAuthnService {
         return assertionRequest.getPublicKeyCredentialRequestOptions();
     }
 
+    @Transactional
     public Map<String, String> finishAuthentication(String assertionData, HttpSession session) {
         try {
             AssertionRequest assertionRequest = (AssertionRequest) session.getAttribute("assertionRequest");
